@@ -24,7 +24,7 @@ Copy `.env.example` to `.env` and replace `PASTE_YOUR_GEMINI_API_KEY_HERE` with 
 
 ## Assistant voice
 
-The microphone button uses the browser's Web Speech recognition implementation. The speaker control clearly shows On/Off, saves the preference in the browser, and enables speech synthesis for subsequent assistant answers. Voice language follows the selected English or Kannada interface. Browser speech support varies; voice features generally require a supported browser on localhost or HTTPS.
+The microphone button uses the browser's Web Speech recognition implementation. The speaker control shows On/Off, saves the preference in the browser, and enables automatic speech synthesis for subsequent assistant answers. Each assistant reply also has a **Play reply aloud** control that generates a WAV with the installed Windows voice, so the reply can be played directly if browser speech is unavailable. The Windows audio control requires Windows PowerShell and an installed SAPI voice; the browser speaker supports the selected English or Kannada interface when a matching browser voice is available.
 
 ## API
 

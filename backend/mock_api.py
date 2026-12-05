@@ -5,9 +5,11 @@ from typing import Any
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
+from starlette.background import BackgroundTask
 from pydantic import BaseModel, Field
 
 from agent.claim_agent import run_claim_assistant, run_local_fallback
+from backend.speech import create_speech_file
 from backend.store import get_claim, list_claims
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -22,6 +24,10 @@ class AskRequest(BaseModel):
     claim_id: str | None = Field(default=None, max_length=32)
     language: str = Field(default="English", max_length=20)
     history: list[dict[str, str]] = Field(default_factory=list, max_length=12)
+
+
+class SpeechRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=5000)
 
 
 @app.on_event("startup")
@@ -63,3 +69,17 @@ def ask_assistant(payload: AskRequest) -> dict[str, Any]:
     except Exception:
         reply, trace = run_local_fallback(payload.query, payload.language, history, payload.claim_id)
         return {"reply": reply, "sources": trace.get("retrieved_policy_clauses", []), "claim_id": trace.get("claim_id"), "fallback": True}
+
+
+@app.post("/api/speech")
+def speech_audio(payload: SpeechRequest) -> FileResponse:
+    try:
+        filename = create_speech_file(payload.text)
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"Windows speech audio is unavailable: {exc}") from exc
+    return FileResponse(
+        filename,
+        media_type="audio/wav",
+        filename="claimledger-reply.wav",
+        background=BackgroundTask(lambda: Path(filename).unlink(missing_ok=True)),
+    )
