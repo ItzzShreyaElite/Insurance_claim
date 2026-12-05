@@ -14,6 +14,10 @@ uvicorn backend.mock_api:app --reload
 
 Open <http://127.0.0.1:8000>. The first API startup creates `data/claimledger.db` and imports the bundled sample claims from `data/claims.json` when the database is empty. The JSON file remains the seed fixture; SQLite is used for subsequent reads.
 
+## Deploy online
+
+This repository includes a Render Blueprint in `render.yaml`. Push the project to GitHub, sign in to Render, choose **New → Blueprint**, and connect this repository. Render will build the FastAPI web service and provide an HTTPS URL. Add `GEMINI_API_KEY` in the Render service's Environment settings if you want model-generated replies. Online hosting uses the visitor's browser speech for audio; the Windows SAPI WAV button is only available when the server itself runs on Windows.
+
 The demonstration sign-in is `demo` / `demo123`. This is a browser-only demo gate, not real authentication; it does not protect API routes. English and Kannada can be selected on the sign-in screen or in the portal header.
 
 The portal also includes a persistent light/dark theme, a clear-chat action, a claim progress timeline, and a privacy information popover beside the session label. The popover explains which sample identifiers the public API omits and how chat context is sent to the assistant. Do not use real personal data in this demo.
