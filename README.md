@@ -20,7 +20,7 @@ The portal also includes a persistent light/dark theme, a clear-chat action, a c
 
 ## Optional Gemini responses
 
-Set `GEMINI_API_KEY` in `.env` to enable model-generated answers. `GEMINI_MODEL` can optionally select a compatible Gemini model; the default is `gemini-2.5-flash`. Without a key, the assistant uses a local response builder and still retrieves relevant policy clauses.
+Copy `.env.example` to `.env` and replace `PASTE_YOUR_GEMINI_API_KEY_HERE` with your Gemini API key to enable AI-generated conversational answers. `GEMINI_MODEL` can optionally select a compatible Gemini model; the default is `gemini-2.5-flash`. Keep `.env` private; it is excluded from Git. Without a key, the assistant uses a local response builder for greetings and common claim, amount, status, deduction, next-step, and policy questions. Restart the server after changing `.env`.
 
 ## Assistant voice
 

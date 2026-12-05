@@ -63,5 +63,5 @@ def ask_assistant(payload: AskRequest) -> dict[str, Any]:
         reply, trace = run_claim_assistant(history, query, payload.language)
         return {"reply": reply, "sources": trace.get("retrieved_policy_clauses", []), "claim_id": trace.get("claim_id"), "fallback": trace.get("fallback", False)}
     except Exception:
-        reply, trace = run_local_fallback(query, payload.language)
+        reply, trace = run_local_fallback(query, payload.language, history)
         return {"reply": reply, "sources": trace.get("retrieved_policy_clauses", []), "claim_id": trace.get("claim_id"), "fallback": True}
