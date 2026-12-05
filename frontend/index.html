@@ -90,7 +90,23 @@
   if(sessionStorage.getItem('claimledger-demo-session')){document.body.classList.add('authenticated');document.getElementById('login-screen').hidden=true}
   localizeStatic();
   const oldVoice=startVoice;startVoice=function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast(L().voiceUnsupported);return}const btn=document.getElementById('mic-btn'),rec=new SR();rec.lang=currentLanguage==='kn'?'kn-IN':'en-IN';rec.interimResults=false;rec.maxAlternatives=1;state.recognition=rec;btn.classList.add('listening');rec.onresult=e=>{document.getElementById('chat-input').value=e.results[0][0].transcript;document.getElementById('chat-input').focus()};rec.onerror=()=>toast(currentLanguage==='kn'?'ಧ್ವನಿಯನ್ನು ಗುರುತಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.':'Could not hear that. Please try again.');rec.onend=()=>btn.classList.remove('listening');rec.start()};
-  const oldSpeak=speak;speak=function(text){if(!('speechSynthesis'in window)){toast(currentLanguage==='kn'?'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಲಭ್ಯವಿಲ್ಲ':'Spoken replies are not supported in this browser');return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=currentLanguage==='kn'?'kn-IN':'en-IN';u.onerror=()=>toast(currentLanguage==='kn'?'ಧ್ವನಿ ಪ್ಲೇ ಆಗಲಿಲ್ಲ':'Speech playback failed. Check your device audio settings.');speechSynthesis.speak(u)}catch(e){toast(currentLanguage==='kn'?'ಧ್ವನಿ ಪ್ಲೇ ಆಗಲಿಲ್ಲ':'Speech playback failed. Check your device audio settings.')}};
+  speak=function(text){
+    if(!('speechSynthesis'in window)){toast(currentLanguage==='kn'?'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಲಭ್ಯವಿಲ್ಲ':'Spoken replies are not supported in this browser');return}
+    const synth=window.speechSynthesis,preferredLang=currentLanguage==='kn'?'kn-IN':'en-IN';
+    try{
+      synth.cancel();synth.resume();
+      const voices=synth.getVoices();
+      const preferred=voices.find(v=>v.lang.toLowerCase()===preferredLang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(preferredLang.slice(0,2)));
+      const fallback=voices.find(v=>v.default)||voices.find(v=>v.lang.toLowerCase().startsWith('en'))||voices[0];
+      const utterance=new SpeechSynthesisUtterance(text);utterance.volume=1;utterance.rate=1;utterance.lang=(preferred||fallback)?.lang||preferredLang;utterance.voice=preferred||fallback||null;
+      utterance.onerror=e=>{
+        if(e.error==='interrupted'||e.error==='canceled')return;
+        if(!utterance.voice&&fallback){const retry=new SpeechSynthesisUtterance(text);retry.voice=fallback;retry.lang=fallback.lang||'en-US';retry.volume=1;retry.rate=1;retry.onerror=err=>{if(err.error!=='interrupted'&&err.error!=='canceled')toast('Speech playback failed ('+err.error+'). Check Windows sound output and browser audio.')};synth.resume();synth.speak(retry);return}
+        toast('Speech playback failed ('+e.error+'). Check Windows sound output and browser audio.');
+      };
+      synth.speak(utterance);
+    }catch(e){toast('Speech playback failed. Check Windows sound output and browser audio.')}
+  };
 </script>
 </body>
 </html>
