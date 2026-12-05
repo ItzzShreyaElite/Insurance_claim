@@ -13,19 +13,33 @@ load_dotenv()
 CLAIM_ID_RE = re.compile(r"\bCLM-\d+\b", re.IGNORECASE)
 
 
-def extract_claim_id(prompt: str, history: list[dict[str, str]] | None = None) -> str | None:
+def extract_claim_id(
+    prompt: str,
+    history: list[dict[str, str]] | None = None,
+    selected_claim_id: str | None = None,
+) -> str | None:
     match = CLAIM_ID_RE.search(prompt)
     if match:
         return match.group(0).upper()
     for msg in reversed(history or []):
+        if msg.get("role") != "user":
+            continue
         match = CLAIM_ID_RE.search(msg.get("content", ""))
+        if match:
+            return match.group(0).upper()
+    if selected_claim_id:
+        match = CLAIM_ID_RE.search(selected_claim_id)
         if match:
             return match.group(0).upper()
     return None
 
 
-def _context(prompt: str, history: list[dict[str, str]] | None = None) -> tuple[dict[str, Any] | None, list[str], str | None]:
-    claim_id = extract_claim_id(prompt, history)
+def _context(
+    prompt: str,
+    history: list[dict[str, str]] | None = None,
+    selected_claim_id: str | None = None,
+) -> tuple[dict[str, Any] | None, list[str], str | None]:
+    claim_id = extract_claim_id(prompt, history, selected_claim_id)
     raw = get_claim_for_assistant(claim_id) if claim_id else None
     claim = anonymize_claim(raw) if raw else None
     clauses = retrieve_policy_clauses(prompt, json.dumps(claim or {}, ensure_ascii=False))
@@ -85,13 +99,23 @@ def _local_reply(
     return f"For {cid}, {amount}{reason_line} {claim.get('remarks', '')} Next step: {next_step}".strip()
 
 
-def run_local_fallback(prompt: str, language: str = "English", history: list[dict[str, str]] | None = None) -> tuple[str, dict[str, Any]]:
-    claim, clauses, claim_id = _context(prompt, history)
+def run_local_fallback(
+    prompt: str,
+    language: str = "English",
+    history: list[dict[str, str]] | None = None,
+    selected_claim_id: str | None = None,
+) -> tuple[str, dict[str, Any]]:
+    claim, clauses, claim_id = _context(prompt, history, selected_claim_id)
     return _local_reply(claim, clauses, language, prompt), {"claim_id": claim_id, "retrieved_policy_clauses": clauses, "fallback": True}
 
 
-def run_claim_assistant(history: list[dict[str, str]], prompt: str, language: str = "English") -> tuple[str, dict[str, Any]]:
-    claim, clauses, claim_id = _context(prompt, history)
+def run_claim_assistant(
+    history: list[dict[str, str]],
+    prompt: str,
+    language: str = "English",
+    selected_claim_id: str | None = None,
+) -> tuple[str, dict[str, Any]]:
+    claim, clauses, claim_id = _context(prompt, history, selected_claim_id)
     trace = {"claim_id": claim_id, "retrieved_policy_clauses": clauses}
     api_key = (os.getenv("GEMINI_API_KEY") or "").strip()
     if not api_key or api_key == "PASTE_YOUR_GEMINI_API_KEY_HERE":

@@ -57,11 +57,9 @@ def claim_detail(claim_id: str) -> dict[str, Any]:
 @app.post("/api/ask")
 def ask_assistant(payload: AskRequest) -> dict[str, Any]:
     history = payload.history[-12:]
-    # The browser's selected claim is explicit context; this avoids relying on a stale ID in chat history.
-    query = f"{payload.query} {payload.claim_id}" if payload.claim_id else payload.query
     try:
-        reply, trace = run_claim_assistant(history, query, payload.language)
+        reply, trace = run_claim_assistant(history, payload.query, payload.language, payload.claim_id)
         return {"reply": reply, "sources": trace.get("retrieved_policy_clauses", []), "claim_id": trace.get("claim_id"), "fallback": trace.get("fallback", False)}
     except Exception:
-        reply, trace = run_local_fallback(query, payload.language, history)
+        reply, trace = run_local_fallback(payload.query, payload.language, history, payload.claim_id)
         return {"reply": reply, "sources": trace.get("retrieved_policy_clauses", []), "claim_id": trace.get("claim_id"), "fallback": True}
