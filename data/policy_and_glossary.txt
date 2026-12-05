@@ -1,0 +1,23 @@
+Clause 2.1 (Inpatient Hospitalization Coverage): Admissible inpatient hospitalization expenses including surgeon fees, ICU charges, and diagnostics are settled 100% up to the active Sum Insured when within room-rent limits.
+
+Clause 2.4 (Daycare Procedures): Listed daycare surgeries and medical procedures requiring less than 24 hours of hospitalization due to technological advancement are covered in full without overnight stay requirements.
+
+Clause 3.0 (Initial 30-Day Waiting Period): Expenses related to any illness contracted within the first 30 days from the policy commencement date are excluded, except for claims arising directly from an accidental injury.
+
+Clause 3.1 (Pre-Existing Diseases - PED): Medical conditions diagnosed or treated within 48 months prior to policy issuance carry a mandatory 36-month continuous renewal waiting period before coverage applies.
+
+Clause 3.2 (Specific Illness 24-Month Waiting Period): Listed planned procedures such as cataract surgery, joint replacement, hernia repair, and sinusitis surgery carry a 24-month waiting period from first policy inception.
+
+Clause 4.2 (Room Rent Cap & Proportionate Deduction): Standard single private room rent is capped at 1% of the Sum Insured per day. Choosing a higher room category triggers a proportionate deduction on associated medical charges unless a Room-Upgrade Waiver endorsement is active.
+
+Clause 6.4 (Non-Payable Consumables): Disposable non-medical items such as gloves, syringes, masks, admission kits, and administrative charges are excluded unless covered by a Consumables Cover add-on.
+
+Clause 7.1 (Senior Citizen Co-Payment): Policies issued or renewed for insured members aged 60 years and above carry a mandatory 10% co-payment on the admissible claim amount.
+
+Clause 9.1 (Document Submission & Hold Status): Claims remain on hold until the signed hospital discharge summary, final consolidated bill, and itemized pharmacy/diagnostic receipts are submitted within 15 days.
+
+Clause 9.2 (Indoor Case Papers Verification): The insurer reserves the right to request attested hospital indoor case papers (ICP) and initial consultation notes for inpatient stays exceeding 48 hours.
+
+Motor Endorsement IMT-22A (Zero Depreciation Cover): Opting for Zero-Depreciation cover waives standard depreciation on replaced rubber, nylon, plastic, fiber, and metal parts during repairs at authorized network garages.
+
+Indian Motor Tariff GR-40 (Standard Parts Depreciation): Under standard motor policies without zero-depreciation cover, 50% depreciation applies on all rubber, nylon, and plastic parts, plus a compulsory policy deductible per claim.
